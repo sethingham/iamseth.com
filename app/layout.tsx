@@ -22,6 +22,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Seth Bossingham",
   description: "Full-stack software engineer who loves the craft of building things well.",
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
   openGraph: {
     title: "Seth Bossingham",
     description: "Full-stack software engineer who loves the craft of building things well.",
