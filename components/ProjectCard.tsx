@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import type { Project } from "@sethingham/api-sdk";
 
 interface Props {
@@ -13,15 +14,14 @@ export default function ProjectCard({ project, onClick }: Props) {
       onClick={onClick}
       className="group text-left w-full bg-foreground/5 hover:bg-foreground/10 border border-foreground/10 rounded-xl overflow-hidden transition-all duration-200 hover:scale-[1.02] hover:shadow-lg cursor-pointer"
     >
-      {project.image ? (
-        <img
-          src={project.image}
-          alt={project.title}
-          className="w-full h-40 object-cover"
-        />
-      ) : (
-        <div className="w-full h-40 bg-foreground/10 flex items-center justify-center">
-          <span className="text-foreground/20 text-4xl">◻</span>
+      {project.image && (
+        <div className="relative w-full h-40">
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            className="object-cover"
+          />
         </div>
       )}
       <div className="p-5">
@@ -33,18 +33,29 @@ export default function ProjectCard({ project, onClick }: Props) {
             {project.excerpt}
           </p>
         )}
-        {project.technologies && project.technologies.length > 0 && (
-          <div className="flex flex-wrap gap-1.5">
-            {project.technologies.map((tech) => (
-              <span
-                key={tech.id}
-                className="px-2 py-0.5 text-xs rounded-full bg-foreground/10 text-foreground/60"
-              >
-                {tech.name}
-              </span>
-            ))}
-          </div>
-        )}
+        {project.technologies && project.technologies.length > 0 && (() => {
+          const all = project.technologies;
+          const limit = 6;
+          const shown = all.slice(0, limit);
+          const remaining = all.length - shown.length;
+          return (
+            <div className="flex flex-wrap gap-1.5">
+              {shown.map((tech) => (
+                <span
+                  key={tech.id}
+                  className="px-2 py-0.5 text-xs rounded-full bg-foreground/10 text-foreground/60"
+                >
+                  {tech.name}
+                </span>
+              ))}
+              {remaining > 0 && (
+                <span className="px-2 py-0.5 text-xs rounded-full bg-foreground/10 text-foreground/40">
+                  +{remaining} more
+                </span>
+              )}
+            </div>
+          );
+        })()}
       </div>
     </button>
   );

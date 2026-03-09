@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import ReactDOM from "react-dom";
+import Image from "next/image";
 import type { Project } from "@sethingham/api-sdk";
 
 interface Props {
@@ -35,11 +36,14 @@ export default function ProjectModal({ project, onClose }: Props) {
         onClick={(e) => e.stopPropagation()}
       >
         {project.image && (
-          <img
-            src={project.image}
-            alt={project.title}
-            className="w-full h-52 object-cover rounded-t-2xl"
-          />
+          <div className="relative w-full h-52">
+            <Image
+              src={project.image}
+              alt={project.title}
+              fill
+              className="object-cover rounded-t-2xl"
+            />
+          </div>
         )}
         <div className="p-6">
           <div className="flex items-start justify-between gap-4 mb-4">

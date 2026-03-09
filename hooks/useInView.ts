@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 export function useInView<T extends HTMLElement = HTMLElement>(options?: IntersectionObserverInit) {
   const ref = useRef<T>(null);
   const [inView, setInView] = useState(false);
+  const optionsRef = useRef(options);
 
   useEffect(() => {
     const el = ref.current;
@@ -15,7 +16,7 @@ export function useInView<T extends HTMLElement = HTMLElement>(options?: Interse
         setInView(true);
         observer.disconnect();
       }
-    }, { threshold: 0.15, ...options });
+    }, { threshold: 0.15, ...optionsRef.current });
 
     observer.observe(el);
     return () => observer.disconnect();

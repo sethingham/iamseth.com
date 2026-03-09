@@ -11,22 +11,15 @@ export default async function Projects() {
     projects = [];
   }
 
-  if (projects.length === 0) {
-    return (
-      <section id="projects" className="border-t border-foreground/10">
-        <div className="max-w-3xl mx-auto px-6 py-16 sm:py-24">
-          <h2 className="text-2xl font-bold tracking-tight mb-2">Projects</h2>
-          <p className="text-foreground/40">No projects to display right now.</p>
-        </div>
-      </section>
-    );
-  }
-
   return (
     <section id="projects" className="border-t border-foreground/10">
       <div className="max-w-5xl mx-auto px-6 py-16 sm:py-24">
-        <h2 className="text-2xl font-bold tracking-tight mb-10">Projects</h2>
-        <ProjectsGrid projects={projects} />
+        <h2 className="text-2xl font-bold tracking-tight mb-10">I Build Things</h2>
+        {projects.length === 0 ? (
+          <p className="text-foreground/40">Oops. The API must be down. Go check it on GitHub: <a href="https://github.com/sethingham/api">https://github.com/sethingham/api</a></p>
+        ) : (
+          <ProjectsGrid projects={projects.slice(0, 6)} />
+        )}
       </div>
     </section>
   );
