@@ -24,6 +24,11 @@ export const themes = [
     label: "Purdue mode - Boiler Up!",
     icon: "purdue",
   },
+  {
+    name: "iu",
+    label: "IU mode - Go Hoosiers!",
+    icon: "iu",
+  },
 ] as const;
 
 export type ThemeName = (typeof themes)[number]["name"];
