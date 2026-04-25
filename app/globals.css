@@ -2,6 +2,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant rainy (&:where(.rainy, .rainy *));
 @custom-variant purdue (&:where(.purdue, .purdue *));
+@custom-variant iu (&:where(.iu, .iu *));
 
 :root {
   --background: #ffffff;
@@ -30,6 +31,13 @@ html.purdue {
   --foreground: #daaa00;
   background-color: #000000;
   color: #daaa00;
+}
+
+html.iu {
+  --background: #990000;
+  --foreground: #f7f4ef;
+  background-color: #990000;
+  color: #f7f4ef;
 }
 
 body {

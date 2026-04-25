@@ -55,6 +55,15 @@ const themes = [
       </svg>
     ),
   },
+  {
+    name: "iu",
+    label: "IU mode - Go Hoosiers!",
+    icon: (
+      <svg className="w-5 h-5" viewBox="0 0 290 340" fill="currentColor" aria-hidden="true">
+        <path d="M88.2 0v25.6h19.9v188H70.2V71H88V45.3H0V71h19.9v165.2l32.3 33h55.9v38.1H88.2v33h93.4v-33h-19.9v-38.1h55.9l32.3-33V71h19.9V45.3h-88V71h17.8v142.6h-37.9v-188h19.9V0H88.2z" />
+      </svg>
+    ),
+  },
 ];
 
 export default function ThemeToggle() {
